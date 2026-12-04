@@ -1,0 +1,23 @@
+public import IEC
+
+extension IEC.`61966`.`2`.`1` {
+
+    public struct Red: Sendable, Hashable {
+
+        public let value: Double
+
+        public init(_ value: Double) throws(Error) {
+            guard value >= 0 && value <= 1 else {
+                throw Error(value: value)
+            }
+            self.value = value
+        }
+    }
+}
+
+extension IEC.`61966`.`2`.`1`.Red {
+
+    public init(clamping value: Double) {
+        self.value = value.isNaN ? 0 : min(max(value, 0), 1)
+    }
+}

@@ -1,5 +1,5 @@
 internal import ASCII
-public import IEC_61966_Shared
+public import IEC
 
 extension IEC.`61966`.`2`.`1` {
 
@@ -37,117 +37,6 @@ extension IEC.`61966`.`2`.`1`.SRGB {
     }
 }
 
-extension IEC.`61966`.`2`.`1` {
-
-    public struct Red: Sendable, Hashable {
-
-        public let value: Double
-
-        public init(_ value: Double) throws(Error) {
-            guard value >= 0 && value <= 1 else {
-                throw Error(value: value)
-            }
-            self.value = value
-        }
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Red {
-
-    public struct Error: Swift::Error, Sendable, CustomStringConvertible {
-        public let value: Double
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Red.Error {
-    public static let validRange: ClosedRange<Double> = 0...1
-
-    public var description: String {
-        "Red channel value \(value) is out of valid range \(Self.validRange)"
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Red {
-
-    public init(clamping value: Double) {
-        self.value = value.isNaN ? 0 : min(max(value, 0), 1)
-    }
-}
-
-extension IEC.`61966`.`2`.`1` {
-
-    public struct Green: Sendable, Hashable {
-
-        public let value: Double
-
-        public init(_ value: Double) throws(Error) {
-            guard value >= 0 && value <= 1 else {
-                throw Error(value: value)
-            }
-            self.value = value
-        }
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Green {
-
-    public struct Error: Swift::Error, Sendable, CustomStringConvertible {
-        public let value: Double
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Green.Error {
-    public static let validRange: ClosedRange<Double> = 0...1
-
-    public var description: String {
-        "Green channel value \(value) is out of valid range \(Self.validRange)"
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Green {
-
-    public init(clamping value: Double) {
-        self.value = value.isNaN ? 0 : min(max(value, 0), 1)
-    }
-}
-
-extension IEC.`61966`.`2`.`1` {
-
-    public struct Blue: Sendable, Hashable {
-
-        public let value: Double
-
-        public init(_ value: Double) throws(Error) {
-            guard value >= 0 && value <= 1 else {
-                throw Error(value: value)
-            }
-            self.value = value
-        }
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Blue {
-
-    public struct Error: Swift::Error, Sendable, CustomStringConvertible {
-        public let value: Double
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Blue.Error {
-    public static let validRange: ClosedRange<Double> = 0...1
-
-    public var description: String {
-        "Blue channel value \(value) is out of valid range \(Self.validRange)"
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Blue {
-
-    public init(clamping value: Double) {
-        self.value = value.isNaN ? 0 : min(max(value, 0), 1)
-    }
-}
-
 extension IEC.`61966`.`2`.`1`.SRGB {
 
     public init(gray: Double) {
@@ -176,7 +65,9 @@ extension IEC.`61966`.`2`.`1`.SRGB {
 
 extension IEC.`61966`.`2`.`1`.SRGB {
 
-    public init(r255 r: Int, g255 g: Int, b255 b: Int) {
+    /// The colour with each component given as a level over 255; a level outside 0…255 is clamped, as `init(r:g:b:)`
+    /// clamps.
+    public init(r255 r: some BinaryInteger, g255 g: some BinaryInteger, b255 b: some BinaryInteger) {
         self.init(r: Double(r) / 255.0, g: Double(g) / 255.0, b: Double(b) / 255.0)
     }
 

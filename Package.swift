@@ -13,7 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "IEC 61966", targets: ["IEC 61966"]),
-        .library(name: "IEC 61966 Shared", targets: ["IEC 61966 Shared"]),
         .library(name: "IEC 61966 2-1", targets: ["IEC 61966 2-1"]),
         .library(name: "IEC 61966 Pixel", targets: ["IEC 61966 Pixel"]),
     ],
@@ -32,14 +31,9 @@ let package = Package(
     targets: [
 
         .target(
-            name: "IEC 61966 Shared",
-            dependencies: [.product(name: "IEC", package: "iec")]
-        ),
-
-        .target(
             name: "IEC 61966 2-1",
             dependencies: [
-                .target(name: "IEC 61966 Shared"),
+                .product(name: "IEC", package: "iec"),
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "ASCII", package: "ascii"),
             ]
@@ -48,7 +42,7 @@ let package = Package(
         .target(
             name: "IEC 61966",
             dependencies: [
-                .target(name: "IEC 61966 Shared"),
+                .product(name: "IEC", package: "iec"),
                 .target(name: "IEC 61966 2-1"),
             ]
         ),

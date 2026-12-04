@@ -1,4 +1,4 @@
-public import IEC_61966_Shared
+public import IEC
 
 extension IEC.`61966`.`2`.`1` {
 
@@ -25,9 +25,9 @@ extension IEC.`61966`.`2`.`1` {
 extension IEC.`61966`.`2`.`1`.HSL {
 
     public init(h: Double, s: Double, l: Double) {
-        self.hue = Hue(normalizing: h)
-        self.saturation = Saturation(clamping: s)
-        self.lightness = Lightness(clamping: l)
+        self.hue = IEC.`61966`.`2`.`1`.Hue(normalizing: h)
+        self.saturation = IEC.`61966`.`2`.`1`.Saturation(clamping: s)
+        self.lightness = IEC.`61966`.`2`.`1`.Lightness(clamping: l)
     }
 }
 

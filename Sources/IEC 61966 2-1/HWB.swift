@@ -1,4 +1,4 @@
-public import IEC_61966_Shared
+public import IEC
 
 extension IEC.`61966`.`2`.`1` {
 
@@ -25,9 +25,9 @@ extension IEC.`61966`.`2`.`1` {
 extension IEC.`61966`.`2`.`1`.HWB {
 
     public init(h: Double, w: Double, b: Double) {
-        self.hue = Hue(normalizing: h)
-        self.whiteness = Whiteness(clamping: w)
-        self.blackness = Blackness(clamping: b)
+        self.hue = IEC.`61966`.`2`.`1`.Hue(normalizing: h)
+        self.whiteness = IEC.`61966`.`2`.`1`.Whiteness(clamping: w)
+        self.blackness = IEC.`61966`.`2`.`1`.Blackness(clamping: b)
     }
 }
 

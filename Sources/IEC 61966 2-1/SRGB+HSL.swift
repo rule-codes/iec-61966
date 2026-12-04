@@ -1,4 +1,4 @@
-public import IEC_61966_Shared
+public import IEC
 
 extension IEC.`61966`.`2`.`1`.SRGB {
 
