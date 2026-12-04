@@ -26,7 +26,7 @@ extension `Transfer Function Boundary Tests` {
         @Test
         func `encoding is monotonic across the whole range`() throws {
             var previous = -1.0
-            for step in 0...1000 {
+            try (0...1000).forEach { step in
                 let encoded = try Linear(Double(step) / 1000).encoded
                 #expect(encoded >= previous)
                 previous = encoded
