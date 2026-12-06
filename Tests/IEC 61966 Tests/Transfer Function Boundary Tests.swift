@@ -26,7 +26,7 @@ extension `Transfer Function Boundary Tests` {
         @Test
         func `encoding is monotonic across the whole range`() throws {
             var previous = -1.0
-            try (0...1000).forEach { step in
+            for step in (0...1000) {
                 let encoded = try Linear(Double(step) / 1000).encoded
                 #expect(encoded >= previous)
                 previous = encoded
@@ -64,7 +64,7 @@ extension `Transfer Function Boundary Tests` {
 
         @Test
         func `the plain functions are the ones the component types use`() throws {
-            try (0...255).forEach { level in
+            for level in (0...255) {
                 let encoded = Double(level) / 255
                 let red = try IEC.`61966`.`2`.`1`.Red(encoded)
                 let light = try IEC.`61966`.`2`.`1`.LinearLight(encoded)
@@ -75,7 +75,7 @@ extension `Transfer Function Boundary Tests` {
 
         @Test
         func `linear and encoded undo each other on every 8-bit level, in both precisions`() {
-            (0...255).forEach { level in
+            for level in (0...255) {
                 let double = Double(level) / 255
                 #expect(abs(TF.encoded(TF.linear(double)) - double) < 1e-12)
                 let single = Float(level) / 255
@@ -86,7 +86,7 @@ extension `Transfer Function Boundary Tests` {
 
         @Test
         func `the single-precision functions are the double ones rounded, the same bits on every platform`() {
-            (0...1000).forEach { step in
+            for step in (0...1000) {
                 let single = Float(step) / 1000
                 #expect(TF.linear(single) == Float(TF.linear(Double(single))))
                 #expect(TF.encoded(single) == Float(TF.encoded(Double(single))))

@@ -28,9 +28,9 @@ extension IEC.`61966`.`2`.`1`.SRGB.Level.Bucket {
     static func all(_ level: (Value) -> UInt8) -> [Self] {
         var buckets: [Self] = []
         buckets.reserveCapacity(13 * 256)
-        (-13 ... -1).forEach { exponent in
+        for exponent in (-13 ... -1) {
             let binade = Value(sign: .plus, exponent: Value.Exponent(exponent), significand: 1)
-            (0..<256).forEach { step in
+            for step in (0..<256) {
                 let start = binade * (1 + Value(step) / 256)
                 let last = (binade * (1 + Value(step + 1) / 256)).nextDown
                 buckets.append(Self(start: start, last: last, level))

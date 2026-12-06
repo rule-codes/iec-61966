@@ -63,7 +63,7 @@
         }
 
         @Test func `a level's linear light is the sRGB level's`() {
-            (UInt8.min...UInt8.max).forEach { level in
+            for level in (UInt8.min...UInt8.max) {
                 let expected: Float = IEC.`61966`.SRGB.Level.linear(level)
                 #expect(Pixel.BGRA.linear(level) == expected)
             }

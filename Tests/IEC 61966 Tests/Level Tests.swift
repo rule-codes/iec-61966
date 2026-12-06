@@ -33,7 +33,7 @@ extension `Level Tests` {
 
         @Test
         func `every threshold and its neighbours give the plain level, in double precision`() {
-            (UInt8(1)...255).forEach { level in
+            for level in (UInt8(1)...255) {
                 let threshold: Double = Self.threshold(level) { Self.plain($0) }
                 #expect(Self.plain(threshold) == level && Self.plain(threshold.nextDown) == level - 1)
                 for value in [threshold.nextDown, threshold, threshold.nextUp] {
@@ -44,7 +44,7 @@ extension `Level Tests` {
 
         @Test
         func `every threshold and its neighbours give the plain level, in single precision`() {
-            (UInt8(1)...255).forEach { level in
+            for level in (UInt8(1)...255) {
                 let threshold: Float = Self.threshold(level) { Self.plain(Double($0)) }
                 #expect(Self.plain(Double(threshold)) == level && Self.plain(Double(threshold.nextDown)) == level - 1)
                 for value in [threshold.nextDown, threshold, threshold.nextUp] {
@@ -101,7 +101,7 @@ extension `Level Tests` {
 
         @Test
         func `each level's linear light is the transfer function of the level over 255`() {
-            (UInt8.min...UInt8.max).forEach { level in
+            for level in (UInt8.min...UInt8.max) {
                 let double: Double = Level.linear(level)
                 let single: Float = Level.linear(level)
                 #expect(double == TF.linear(Double(level) / 255))
@@ -111,7 +111,7 @@ extension `Level Tests` {
 
         @Test
         func `every level comes back from its own linear light, in both precisions`() {
-            (UInt8.min...UInt8.max).forEach { level in
+            for level in (UInt8.min...UInt8.max) {
                 let double: Double = Level.linear(level)
                 let single: Float = Level.linear(level)
                 #expect(Level.encoded(double) == level)
@@ -128,8 +128,8 @@ extension `Level Tests` {
 
         @Test
         func `forward times reverse is the identity to the printed four decimals`() {
-            (0..<3).forEach { row in
-                (0..<3).forEach { column in
+            for row in (0..<3) {
+                for column in (0..<3) {
                     let forward = (0..<3).reduce(0.0) { $0 + Matrix.forward[row][$1] * Matrix.reverse[$1][column] }
                     let reverse = (0..<3).reduce(0.0) { $0 + Matrix.reverse[row][$1] * Matrix.forward[$1][column] }
                     let identity: Double = row == column ? 1 : 0
