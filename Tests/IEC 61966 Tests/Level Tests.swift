@@ -9,7 +9,6 @@ extension `Level Tests` {
         private typealias Level = IEC.`61966`.`2`.`1`.SRGB.Level
         private typealias TF = IEC.`61966`.`2`.`1`.SRGB.TransferFunction
 
-        /// One power function per value: the encoded component times 255, rounded with halves up, clamped.
         private static func plain(_ linear: Double) -> UInt8 {
             let scaled = (TF.encoded(linear) * 255).rounded()
             guard scaled >= 0 else { return 0 }
@@ -17,7 +16,6 @@ extension `Level Tests` {
             return UInt8(scaled)
         }
 
-        /// The smallest value of the precision whose plain level is at least `level`, found by bisection.
         private static func threshold<Value: BinaryFloatingPoint>(
             _ level: UInt8,
             _ plain: (Value) -> UInt8

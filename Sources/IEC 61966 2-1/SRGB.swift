@@ -65,8 +65,6 @@ extension IEC.`61966`.`2`.`1`.SRGB {
 
 extension IEC.`61966`.`2`.`1`.SRGB {
 
-    /// The colour with each component given as a level over 255; a level outside 0…255 is clamped, as `init(r:g:b:)`
-    /// clamps.
     public init(r255 r: some BinaryInteger, g255 g: some BinaryInteger, b255 b: some BinaryInteger) {
         self.init(r: Double(r) / 255.0, g: Double(g) / 255.0, b: Double(b) / 255.0)
     }

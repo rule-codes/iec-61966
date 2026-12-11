@@ -2,7 +2,6 @@ public import IEC
 
 extension IEC.`61966`.`2`.`1`.SRGB.Level {
 
-    /// The tables `Level` reads, each built once on first use.
     @usableFromInline
     enum Table {}
 }
@@ -23,7 +22,6 @@ extension IEC.`61966`.`2`.`1`.SRGB.Level.Table {
     @usableFromInline
     static let single: [Float] = linear.map { Float($0) }
 
-    /// The plain path the tables are built from: one power function per value.
     static func plain(_ linear: Double) -> UInt8 {
         let scaled = (IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(linear) * 255).rounded()
         guard scaled >= 0 else { return 0 }
