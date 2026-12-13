@@ -44,6 +44,3 @@ extension IEC.`61966`.`2`.`1`.Hue {
             .truncatingRemainder(dividingBy: 360.0)
     }
 }
-
-@available(*, deprecated, message: "rewrite: IEC.`61966`.Hue")
-public typealias Hue = IEC.`61966`.`2`.`1`.Hue

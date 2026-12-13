@@ -31,6 +31,3 @@ extension IEC.`61966`.`2`.`1`.Lightness {
         self.value = value.isNaN ? 0 : min(max(value, 0), 1)
     }
 }
-
-@available(*, deprecated, message: "rewrite: IEC.`61966`.Lightness")
-public typealias Lightness = IEC.`61966`.`2`.`1`.Lightness
