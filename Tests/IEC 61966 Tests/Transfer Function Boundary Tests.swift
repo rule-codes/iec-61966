@@ -1,4 +1,6 @@
+import IEC
 import IEC_61966
+import IEC_61966_2_1
 import Testing
 
 enum `Transfer Function Boundary Tests` {}
@@ -50,7 +52,7 @@ extension `Transfer Function Boundary Tests` {
 
         @Test
         func `a NaN channel reads as zero instead of trapping`() {
-            let color = IEC.`61966`.SRGB(r: .nan, g: 0.5, b: 1)
+            let color = IEC.`61966`.`2`.`1`.SRGB(r: .nan, g: 0.5, b: 1)
             #expect(color.r255 == 0)
             #expect(color.b255 == 255)
         }

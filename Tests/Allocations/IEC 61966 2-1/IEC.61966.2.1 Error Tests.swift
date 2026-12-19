@@ -1,6 +1,8 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import IEC
     import IEC_61966
+    import IEC_61966_2_1
     import Testing
 
     extension Allocations {

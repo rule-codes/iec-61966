@@ -1,5 +1,7 @@
 #if Pixel
+    import IEC
     import IEC_61966
+    import IEC_61966_2_1
     import IEC_61966_Pixel
     import Pixel
     import Testing
@@ -64,7 +66,7 @@
 
         @Test func `a level's linear light is the sRGB level's`() {
             for level in (UInt8.min...UInt8.max) {
-                let expected: Float = IEC.`61966`.SRGB.Level.linear(level)
+                let expected: Float = IEC.`61966`.`2`.`1`.SRGB.Level.linear(level)
                 #expect(Pixel.BGRA.linear(level) == expected)
             }
         }

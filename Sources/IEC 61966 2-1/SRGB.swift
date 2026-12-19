@@ -1,5 +1,6 @@
 internal import ASCII
 public import IEC
+public import IEC_61966
 
 extension IEC.`61966`.`2`.`1` {
 

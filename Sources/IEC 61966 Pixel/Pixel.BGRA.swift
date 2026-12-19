@@ -1,5 +1,7 @@
 #if Pixel
+    import IEC
     import IEC_61966
+    import IEC_61966_2_1
     public import Pixel
 
     extension Pixel::Pixel.BGRA {
@@ -16,7 +18,7 @@
         }
 
         public static func linear(_ level: UInt8) -> Float {
-            IEC.`61966`.SRGB.Level.linear(level)
+            IEC.`61966`.`2`.`1`.SRGB.Level.linear(level)
         }
 
         static func scaled(_ level: UInt8, by cover: UInt8) -> UInt8 {
@@ -32,7 +34,7 @@
         }
 
         static func encoded(_ component: Float, under alpha: Float) -> UInt8 {
-            alpha > 0 ? IEC.`61966`.SRGB.Level.encoded(component / alpha) : 0
+            alpha > 0 ? IEC.`61966`.`2`.`1`.SRGB.Level.encoded(component / alpha) : 0
         }
     }
 #endif

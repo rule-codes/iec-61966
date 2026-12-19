@@ -34,6 +34,7 @@ let package = Package(
             name: "IEC 61966 2-1",
             dependencies: [
                 .product(name: "IEC", package: "iec"),
+                .target(name: "IEC 61966"),
                 .product(name: "ISO 9899", package: "iso-9899"),
                 .product(name: "ASCII", package: "ascii"),
             ]
@@ -42,30 +43,35 @@ let package = Package(
         .target(
             name: "IEC 61966",
             dependencies: [
-                .product(name: "IEC", package: "iec"),
-                .target(name: "IEC 61966 2-1"),
+                .product(name: "IEC", package: "iec")
             ]
         ),
 
         .target(
             name: "IEC 61966 Pixel",
             dependencies: [
+                .product(name: "IEC", package: "iec"),
                 .target(name: "IEC 61966"),
-                .product(name: "Pixel", package: "pixel"),
+                .target(name: "IEC 61966 2-1"),
+                .product(name: "Pixel", package: "pixel", condition: .when(traits: ["Pixel"])),
             ]
         ),
 
         .testTarget(
             name: "IEC 61966 Tests",
             dependencies: [
-                .target(name: "IEC 61966")
+                .product(name: "IEC", package: "iec"),
+                .target(name: "IEC 61966"),
+                .target(name: "IEC 61966 2-1"),
             ]
         ),
 
         .testTarget(
             name: "IEC 61966 Pixel Tests",
             dependencies: [
+                .product(name: "IEC", package: "iec"),
                 .target(name: "IEC 61966"),
+                .target(name: "IEC 61966 2-1"),
                 .target(name: "IEC 61966 Pixel"),
                 .product(name: "Pixel", package: "pixel"),
             ]
