@@ -50,7 +50,7 @@ let package = Package(
         .target(
             name: "IEC 61966 Pixel",
             dependencies: [
-                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC", package: "iec", condition: .when(traits: ["Pixel"])),
                 .target(name: "IEC 61966"),
                 .target(name: "IEC 61966 2-1"),
                 .product(name: "Pixel", package: "pixel", condition: .when(traits: ["Pixel"])),
@@ -69,11 +69,11 @@ let package = Package(
         .testTarget(
             name: "IEC 61966 Pixel Tests",
             dependencies: [
-                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC", package: "iec", condition: .when(traits: ["Pixel"])),
                 .target(name: "IEC 61966"),
                 .target(name: "IEC 61966 2-1"),
                 .target(name: "IEC 61966 Pixel"),
-                .product(name: "Pixel", package: "pixel"),
+                .product(name: "Pixel", package: "pixel", condition: .when(traits: ["Pixel"])),
             ]
         ),
     ],
