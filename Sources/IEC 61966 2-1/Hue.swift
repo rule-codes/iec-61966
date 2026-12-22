@@ -13,24 +13,6 @@ extension IEC.`61966`.`2`.`1` {
             }
             self.degrees = degrees
         }
-
-        public init(turns: Double) throws(Error) {
-            try self.init(turns * 360.0)
-        }
-
-        public init(radians: Double) throws(Error) {
-            try self.init(radians * 180.0 / .pi)
-        }
-
-        public init(gradians: Double) throws(Error) {
-            try self.init(gradians * 0.9)
-        }
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Hue: CustomStringConvertible {
-    public var description: String {
-        "\(degrees)°"
     }
 }
 

@@ -13,16 +13,6 @@ extension IEC.`61966`.`2`.`1` {
             }
             self.value = value
         }
-
-        public init(percent: Double) throws(Error) {
-            try self.init(percent / 100.0)
-        }
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Whiteness: CustomStringConvertible {
-    public var description: String {
-        "\(value * 100)%"
     }
 }
 

@@ -39,7 +39,7 @@ extension IEC.`61966`.`2`.`1`.SRGB.Level.Bucket {
             self.init(threshold: .infinity, level: first)
             return
         }
-        precondition(level(last) == first + 1, "a bucket holds one threshold at most")
+        precondition(level(last) == first + 1)
         var below = start
         var above = last
         while below.nextUp < above {

@@ -29,34 +29,13 @@ extension IEC.`61966`.`2`.`1`.LinearLight {
     public var encoded: Double { IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(value) }
 }
 
-extension IEC.`61966`.`2`.`1`.Red {
-
-    public var linear: IEC.`61966`.`2`.`1`.LinearLight {
-        IEC.`61966`.`2`.`1`.LinearLight(clamping: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(value))
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Green {
-
-    public var linear: IEC.`61966`.`2`.`1`.LinearLight {
-        IEC.`61966`.`2`.`1`.LinearLight(clamping: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(value))
-    }
-}
-
-extension IEC.`61966`.`2`.`1`.Blue {
-
-    public var linear: IEC.`61966`.`2`.`1`.LinearLight {
-        IEC.`61966`.`2`.`1`.LinearLight(clamping: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(value))
-    }
-}
-
 extension IEC.`61966`.`2`.`1`.SRGB {
 
     public var linear: IEC.`61966`.`2`.`1`.LinearSRGB {
         IEC.`61966`.`2`.`1`.LinearSRGB(
-            r: IEC.`61966`.`2`.`1`.Red(clamping: r).linear,
-            g: IEC.`61966`.`2`.`1`.Green(clamping: g).linear,
-            b: IEC.`61966`.`2`.`1`.Blue(clamping: b).linear
+            r: IEC.`61966`.`2`.`1`.LinearLight(clamping: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(r)),
+            g: IEC.`61966`.`2`.`1`.LinearLight(clamping: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(g)),
+            b: IEC.`61966`.`2`.`1`.LinearLight(clamping: IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(b))
         )
     }
 

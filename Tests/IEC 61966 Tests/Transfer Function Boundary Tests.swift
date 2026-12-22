@@ -68,9 +68,8 @@ extension `Transfer Function Boundary Tests` {
         func `the plain functions are the ones the component types use`() throws {
             for level in (0...255) {
                 let encoded = Double(level) / 255
-                let red = try IEC.`61966`.`2`.`1`.Red(encoded)
                 let light = try IEC.`61966`.`2`.`1`.LinearLight(encoded)
-                #expect(TF.linear(encoded) == red.linear.value)
+                #expect(TF.linear(encoded) == IEC.`61966`.`2`.`1`.SRGB(gray: encoded).linear.r.value)
                 #expect(TF.encoded(encoded) == light.encoded)
             }
         }

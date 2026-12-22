@@ -18,12 +18,6 @@ extension IEC.`61966`.`2`.`1` {
             didSet { b = Self.normalized(b) }
         }
 
-        public init(red: Red, green: Green, blue: Blue) {
-            self.r = red.value
-            self.g = green.value
-            self.b = blue.value
-        }
-
         public init(r: Double, g: Double, b: Double) {
             self.r = Self.normalized(r)
             self.g = Self.normalized(g)
@@ -125,7 +119,7 @@ extension IEC.`61966`.`2`.`1`.SRGB {
         func digit(_ nibble: Int) -> Character {
 
             guard let code = ASCII.Hexadecimal.code(UInt8(nibble & 0xF), case: .upper) else {
-                preconditionFailure("a masked nibble is always a valid hexadecimal digit")
+                preconditionFailure()
             }
             return Character(UnicodeScalar(code.underlying))
         }
