@@ -97,8 +97,8 @@
         }
 
         @Test
-        func `IEC.61966.2.1.SRGB.Level.linear(_:)`() {
-            Self.record("IEC.`61966`.`2`.`1`.SRGB.Level.linear(_:)", expected: 0) {
+        func `IEC.61966.2.1.SRGB.Level.linear(_: UInt8)`() {
+            Self.record("IEC.`61966`.`2`.`1`.SRGB.Level.linear(_: UInt8)", expected: 0) {
                 let double: Double = IEC.`61966`.`2`.`1`.SRGB.Level.linear(128)
                 let float: Float = IEC.`61966`.`2`.`1`.SRGB.Level.linear(128)
                 Benchmark.consume(double)
