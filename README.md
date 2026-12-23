@@ -10,18 +10,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/iec-61966", branch: "main")`
 - `.product(name: "IEC 61966", package: "iec-61966")`
-- `.product(name: "IEC 61966 2-1", package: "iec-61966")`
-- `.product(name: "IEC 61966 Pixel", package: "iec-61966")`
 
 ## Products
 
 - `IEC 61966` (library)
-- `IEC 61966 2-1` (library)
-- `IEC 61966 Pixel` (library)
-
-## Traits
-
-- `Pixel`
 
 ## Platforms
 
@@ -36,25 +28,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### IEC_61966
 
 - `IEC.61966` (enum)
-
-### IEC_61966_2_1
-
-- `IEC.61966.2` (enum)
-- `IEC.61966.2.1` (enum)
-- `IEC.61966.2.1.Blackness` (struct)
-- `IEC.61966.2.1.Blackness.Error` (struct)
-- `IEC.61966.2.1.Hue` (struct)
-- `IEC.61966.2.1.Hue.Error` (struct)
-- `IEC.61966.2.1.Lightness` (struct)
-- `IEC.61966.2.1.Lightness.Error` (struct)
-- `IEC.61966.2.1.LinearLight` (struct)
-- `IEC.61966.2.1.LinearLight.Error` (struct)
-- `IEC.61966.2.1.LinearSRGB` (struct)
-- `IEC.61966.2.1.SRGB` (struct)
-- `IEC.61966.2.1.SRGB.Level` (enum)
-- `IEC.61966.2.1.SRGB.Matrix` (enum)
-- `IEC.61966.2.1.SRGB.TransferFunction` (enum)
-- `IEC.61966.2.1.Saturation` (struct)
-- `IEC.61966.2.1.Saturation.Error` (struct)
-- `IEC.61966.2.1.Whiteness` (struct)
-- `IEC.61966.2.1.Whiteness.Error` (struct)
