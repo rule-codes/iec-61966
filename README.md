@@ -1,10 +1,12 @@
 # iec-61966
 
+An independent implementation of IEC 61966. Not affiliated with, endorsed by or certified by the IEC.
+
 Use this package when you need sRGB colours as IEC 61966-2-1 defines them: gamma-encoded components, the transfer function to and from linear light, 8-bit and hex forms, and HSL and HWB.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
