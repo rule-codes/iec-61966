@@ -15,19 +15,19 @@ let package = Package(
         .library(name: "IEC 61966", targets: ["IEC 61966"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iec", branch: "main")
+        .package(url: "https://github.com/rule-codes/iec-publications", branch: "main")
     ],
     targets: [
         .target(
             name: "IEC 61966",
             dependencies: [
-                .product(name: "IEC", package: "iec")
+                .product(name: "IEC", package: "iec-publications")
             ]
         ),
         .testTarget(
             name: "IEC 61966 Tests",
             dependencies: [
-                .product(name: "IEC", package: "iec"),
+                .product(name: "IEC", package: "iec-publications"),
                 .target(name: "IEC 61966"),
             ]
         ),
